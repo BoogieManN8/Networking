@@ -73,6 +73,38 @@ try await network.request(MyAPI.createUser(name: "John", email: "john@example.co
 let data = try await network.requestRaw(MyAPI.getUsers)
 ```
 
+### 4. WebSocket Connections
+
+The package provides a robust, actor-isolated WebSocket connection manager with automatic reconnection and keep-alive support.
+
+#### Define a WebSocket Endpoint
+```swift
+struct MarketFeed: WebSocketEndpoint {
+    var path: String { "v1/market/feed" }
+    var pingInterval: TimeInterval? { 30.0 }
+}
+```
+
+#### Connect and Receive Messages
+```swift
+let connection = network.webSocket(endpoint: MarketFeed())
+
+Task {
+    for try await message in await connection.connect() {
+        if case .text(let text) = message {
+            print("Received: \(text)")
+        }
+    }
+}
+```
+
+#### Send Messages
+```swift
+try await connection.send(text: "subscribe:AAPL")
+// or send Encodable objects
+try await connection.send(MyMessage(action: "unsubscribe"))
+```
+
 ## Testing
 
 The package includes a comprehensive test suite in the `NetworkingTests` directory. You can run these tests in Xcode using Cmd+U or via the command line.

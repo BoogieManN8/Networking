@@ -1,4 +1,0 @@
-Target dependency graph (2 targets)
-Target 'NetworkingTests' in project 'Networking'
-➜ Explicit dependency on target 'Networking' in project 'Networking'
-Target 'Networking' in project 'Networking' (no dependencies)

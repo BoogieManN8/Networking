@@ -1,2 +1,0 @@
-Target dependency graph (1 target)
-Target 'Networking' in project 'Networking' (no dependencies)
