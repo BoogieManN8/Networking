@@ -1,0 +1,40 @@
+{
+  "": {
+    "swift-dependencies": "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/master.swiftdeps"
+  },
+  "/Users/TK/Desktop/IOS Packages/Networking/Networking/HTTPMethod.swift": {
+    "dependencies": "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/HTTPMethod.d",
+    "object": "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/HTTPMethod.swift.o",
+    "swiftmodule": "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/HTTPMethod~partial.swiftmodule",
+    "swift-dependencies": "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/HTTPMethod.swiftdeps",
+    "diagnostics": "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/HTTPMethod.dia"
+  },
+  "/Users/TK/Desktop/IOS Packages/Networking/Networking/NetworkEndpoint.swift": {
+    "dependencies": "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/NetworkEndpoint.d",
+    "object": "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/NetworkEndpoint.swift.o",
+    "swiftmodule": "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/NetworkEndpoint~partial.swiftmodule",
+    "swift-dependencies": "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/NetworkEndpoint.swiftdeps",
+    "diagnostics": "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/NetworkEndpoint.dia"
+  },
+  "/Users/TK/Desktop/IOS Packages/Networking/Networking/NetworkError.swift": {
+    "dependencies": "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/NetworkError.d",
+    "object": "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/NetworkError.swift.o",
+    "swiftmodule": "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/NetworkError~partial.swiftmodule",
+    "swift-dependencies": "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/NetworkError.swiftdeps",
+    "diagnostics": "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/NetworkError.dia"
+  },
+  "/Users/TK/Desktop/IOS Packages/Networking/Networking/NetworkManager.swift": {
+    "dependencies": "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/NetworkManager.d",
+    "object": "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/NetworkManager.swift.o",
+    "swiftmodule": "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/NetworkManager~partial.swiftmodule",
+    "swift-dependencies": "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/NetworkManager.swiftdeps",
+    "diagnostics": "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/NetworkManager.dia"
+  },
+  "/Users/TK/Desktop/IOS Packages/Networking/Networking/Networking.swift": {
+    "dependencies": "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/Networking.d",
+    "object": "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/Networking.swift.o",
+    "swiftmodule": "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/Networking~partial.swiftmodule",
+    "swift-dependencies": "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/Networking.swiftdeps",
+    "diagnostics": "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/Networking.dia"
+  }
+}

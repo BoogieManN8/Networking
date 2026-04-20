@@ -1,0 +1,714 @@
+{
+  "builtTestProducts" : [
+    {
+      "binaryPath" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/NetworkingPackageTests.xctest/Contents/MacOS/NetworkingPackageTests",
+      "packagePath" : "/Users/TK/Desktop/IOS Packages/Networking",
+      "productName" : "NetworkingPackageTests"
+    }
+  ],
+  "copyCommands" : {
+
+  },
+  "explicitTargetDependencyImportCheckingMode" : {
+    "none" : {
+
+    }
+  },
+  "generatedSourceTargetSet" : [
+
+  ],
+  "pluginDescriptions" : [
+
+  ],
+  "swiftCommands" : {
+    "C.Networking-x86_64-apple-macosx26.0-debug.module" : {
+      "executable" : "/Users/TK/Downloads/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/sources",
+      "importPath" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/Networking/HTTPMethod.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/Networking/NetworkEndpoint.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/Networking/NetworkError.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/Networking/NetworkManager.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/Networking/Networking.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/swift-version--35BE2E860CFB7F64.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "Networking",
+      "moduleOutputPath" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Modules/Networking.swiftmodule",
+      "objects" : [
+        "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/HTTPMethod.swift.o",
+        "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/NetworkEndpoint.swift.o",
+        "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/NetworkError.swift.o",
+        "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/NetworkManager.swift.o",
+        "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/Networking.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "x86_64-apple-macosx12.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j16",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/include/Networking-Swift.h",
+        "-swift-version",
+        "6",
+        "-plugin-path",
+        "/Users/TK/Downloads/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.1.sdk",
+        "-F",
+        "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-I",
+        "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.1.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "networking"
+      ],
+      "outputFileMapPath" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/HTTPMethod.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/NetworkEndpoint.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/NetworkError.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/NetworkManager.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/Networking.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Modules/Networking.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/TK/Desktop/IOS Packages/Networking/Networking/HTTPMethod.swift",
+        "/Users/TK/Desktop/IOS Packages/Networking/Networking/NetworkEndpoint.swift",
+        "/Users/TK/Desktop/IOS Packages/Networking/Networking/NetworkError.swift",
+        "/Users/TK/Desktop/IOS Packages/Networking/Networking/NetworkManager.swift",
+        "/Users/TK/Desktop/IOS Packages/Networking/Networking/Networking.swift"
+      ],
+      "tempsPath" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.NetworkingPackageTests-x86_64-apple-macosx26.0-debug.module" : {
+      "executable" : "/Users/TK/Downloads/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/NetworkingPackageTests.build/sources",
+      "importPath" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/NetworkingPackageTests.derived/runner.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/swift-version--35BE2E860CFB7F64.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Modules/NetworkingTests.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/NetworkingPackageTests.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "NetworkingPackageTests",
+      "moduleOutputPath" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Modules/NetworkingPackageTests.swiftmodule",
+      "objects" : [
+        "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/NetworkingPackageTests.build/runner.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "x86_64-apple-macosx12.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-Xfrontend",
+        "-enable-cross-import-overlays",
+        "-j16",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/NetworkingPackageTests.build/include/NetworkingPackageTests-Swift.h",
+        "-plugin-path",
+        "/Users/TK/Downloads/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.1.sdk",
+        "-F",
+        "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-I",
+        "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.1.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "networking"
+      ],
+      "outputFileMapPath" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/NetworkingPackageTests.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/NetworkingPackageTests.build/runner.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Modules/NetworkingPackageTests.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/NetworkingPackageTests.derived/runner.swift"
+      ],
+      "tempsPath" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/NetworkingPackageTests.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.NetworkingTests-x86_64-apple-macosx26.0-debug.module" : {
+      "executable" : "/Users/TK/Downloads/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/NetworkingTests.build/sources",
+      "importPath" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/NetworkingTests/NetworkingTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/swift-version--35BE2E860CFB7F64.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Modules/Networking.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/NetworkingTests.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "NetworkingTests",
+      "moduleOutputPath" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Modules/NetworkingTests.swiftmodule",
+      "objects" : [
+        "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/NetworkingTests.build/NetworkingTests.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "x86_64-apple-macosx14.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-Xfrontend",
+        "-enable-cross-import-overlays",
+        "-j16",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-swift-version",
+        "6",
+        "-plugin-path",
+        "/Users/TK/Downloads/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.1.sdk",
+        "-F",
+        "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-I",
+        "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.1.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "networking"
+      ],
+      "outputFileMapPath" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/NetworkingTests.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/NetworkingTests.build/NetworkingTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Modules/NetworkingTests.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/TK/Desktop/IOS Packages/Networking/NetworkingTests/NetworkingTests.swift"
+      ],
+      "tempsPath" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/NetworkingTests.build",
+      "wholeModuleOptimization" : false
+    }
+  },
+  "swiftFrontendCommands" : {
+
+  },
+  "swiftTargetScanArgs" : {
+    "Networking" : [
+      "/Users/TK/Downloads/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "Networking",
+      "-package-name",
+      "networking",
+      "-c",
+      "/Users/TK/Desktop/IOS Packages/Networking/Networking/HTTPMethod.swift",
+      "/Users/TK/Desktop/IOS Packages/Networking/Networking/NetworkEndpoint.swift",
+      "/Users/TK/Desktop/IOS Packages/Networking/Networking/NetworkError.swift",
+      "/Users/TK/Desktop/IOS Packages/Networking/Networking/NetworkManager.swift",
+      "/Users/TK/Desktop/IOS Packages/Networking/Networking/Networking.swift",
+      "-I",
+      "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Modules",
+      "-target",
+      "x86_64-apple-macosx12.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j16",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/include/Networking-Swift.h",
+      "-swift-version",
+      "6",
+      "-plugin-path",
+      "/Users/TK/Downloads/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.1.sdk",
+      "-F",
+      "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-I",
+      "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.1.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "networking",
+      "-driver-use-frontend-path",
+      "/Users/TK/Downloads/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
+    "NetworkingPackageTests" : [
+      "/Users/TK/Downloads/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "NetworkingPackageTests",
+      "-package-name",
+      "networking",
+      "-c",
+      "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/NetworkingPackageTests.derived/runner.swift",
+      "-I",
+      "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Modules",
+      "-target",
+      "x86_64-apple-macosx12.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-Xfrontend",
+      "-enable-cross-import-overlays",
+      "-j16",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/NetworkingPackageTests.build/include/NetworkingPackageTests-Swift.h",
+      "-plugin-path",
+      "/Users/TK/Downloads/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.1.sdk",
+      "-F",
+      "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-I",
+      "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.1.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "networking",
+      "-driver-use-frontend-path",
+      "/Users/TK/Downloads/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
+    "NetworkingTests" : [
+      "/Users/TK/Downloads/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "NetworkingTests",
+      "-package-name",
+      "networking",
+      "-c",
+      "/Users/TK/Desktop/IOS Packages/Networking/NetworkingTests/NetworkingTests.swift",
+      "-I",
+      "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Modules",
+      "-target",
+      "x86_64-apple-macosx14.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-Xfrontend",
+      "-enable-cross-import-overlays",
+      "-j16",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-swift-version",
+      "6",
+      "-plugin-path",
+      "/Users/TK/Downloads/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.1.sdk",
+      "-F",
+      "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-I",
+      "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.1.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Users/TK/Downloads/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "networking",
+      "-driver-use-frontend-path",
+      "/Users/TK/Downloads/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ]
+  },
+  "targetDependencyMap" : {
+    "Networking" : [
+
+    ],
+    "NetworkingPackageTests" : [
+      "NetworkingTests",
+      "Networking"
+    ],
+    "NetworkingTests" : [
+      "Networking"
+    ]
+  },
+  "testDiscoveryCommands" : {
+
+  },
+  "testEntryPointCommands" : {
+    "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/NetworkingPackageTests.derived/runner.swift" : {
+      "inputs" : [
+
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/NetworkingPackageTests.derived/runner.swift"
+        }
+      ]
+    }
+  },
+  "traitConfiguration" : {
+    "default" : {
+
+    }
+  },
+  "writeCommands" : {
+    "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/Networking/HTTPMethod.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/Networking/NetworkEndpoint.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/Networking/NetworkError.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/Networking/NetworkManager.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/Networking/Networking.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/sources"
+    },
+    "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/NetworkingPackageTests.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/NetworkingPackageTests.derived/runner.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/NetworkingPackageTests.build/sources"
+    },
+    "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/NetworkingPackageTests.product/Objects.LinkFileList" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<link-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/HTTPMethod.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/NetworkEndpoint.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/NetworkError.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/NetworkManager.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/Networking.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/NetworkingPackageTests.build/runner.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/NetworkingTests.build/NetworkingTests.swift.o"
+        }
+      ],
+      "outputFilePath" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/NetworkingPackageTests.product/Objects.LinkFileList"
+    },
+    "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/NetworkingTests.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Desktop/IOS Packages/Networking/NetworkingTests/NetworkingTests.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/NetworkingTests.build/sources"
+    },
+    "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/swift-version--35BE2E860CFB7F64.txt" : {
+      "alwaysOutOfDate" : true,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<swift-get-version>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/TK/Downloads/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+        }
+      ],
+      "outputFilePath" : "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/swift-version--35BE2E860CFB7F64.txt"
+    }
+  }
+}

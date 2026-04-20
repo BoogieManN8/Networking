@@ -1,0 +1,16 @@
+{
+  "" : {
+    "const-values" : "/Users/TK/Desktop/IOS Packages/Networking/build/Networking.build/Release-iphoneos/NetworkingTests.build/Objects-normal/arm64/NetworkingTests-primary.swiftconstvalues",
+    "dependencies" : "/Users/TK/Desktop/IOS Packages/Networking/build/Networking.build/Release-iphoneos/NetworkingTests.build/Objects-normal/arm64/NetworkingTests-primary.d",
+    "diagnostics" : "/Users/TK/Desktop/IOS Packages/Networking/build/Networking.build/Release-iphoneos/NetworkingTests.build/Objects-normal/arm64/NetworkingTests-primary.dia",
+    "emit-module-dependencies" : "/Users/TK/Desktop/IOS Packages/Networking/build/Networking.build/Release-iphoneos/NetworkingTests.build/Objects-normal/arm64/NetworkingTests-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/TK/Desktop/IOS Packages/Networking/build/Networking.build/Release-iphoneos/NetworkingTests.build/Objects-normal/arm64/NetworkingTests-primary-emit-module.dia",
+    "pch" : "/Users/TK/Desktop/IOS Packages/Networking/build/Networking.build/Release-iphoneos/NetworkingTests.build/Objects-normal/arm64/NetworkingTests-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/TK/Desktop/IOS Packages/Networking/build/Networking.build/Release-iphoneos/NetworkingTests.build/Objects-normal/arm64/NetworkingTests-primary.swiftdeps"
+  },
+  "/Users/TK/Desktop/IOS Packages/Networking/NetworkingTests/NetworkingTests.swift" : {
+    "index-unit-output-path" : "/Networking.build/Release-iphoneos/NetworkingTests.build/Objects-normal/arm64/NetworkingTests.o",
+    "llvm-bc" : "/Users/TK/Desktop/IOS Packages/Networking/build/Networking.build/Release-iphoneos/NetworkingTests.build/Objects-normal/arm64/NetworkingTests.bc",
+    "object" : "/Users/TK/Desktop/IOS Packages/Networking/build/Networking.build/Release-iphoneos/NetworkingTests.build/Objects-normal/arm64/NetworkingTests.o"
+  }
+}

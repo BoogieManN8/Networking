@@ -1,0 +1,36 @@
+{
+  "" : {
+    "const-values" : "/Users/TK/Desktop/IOS Packages/Networking/build/Networking.build/Release-iphoneos/Networking.build/Objects-normal/arm64/Networking-primary.swiftconstvalues",
+    "dependencies" : "/Users/TK/Desktop/IOS Packages/Networking/build/Networking.build/Release-iphoneos/Networking.build/Objects-normal/arm64/Networking-primary.d",
+    "diagnostics" : "/Users/TK/Desktop/IOS Packages/Networking/build/Networking.build/Release-iphoneos/Networking.build/Objects-normal/arm64/Networking-primary.dia",
+    "emit-module-dependencies" : "/Users/TK/Desktop/IOS Packages/Networking/build/Networking.build/Release-iphoneos/Networking.build/Objects-normal/arm64/Networking-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/TK/Desktop/IOS Packages/Networking/build/Networking.build/Release-iphoneos/Networking.build/Objects-normal/arm64/Networking-primary-emit-module.dia",
+    "pch" : "/Users/TK/Desktop/IOS Packages/Networking/build/Networking.build/Release-iphoneos/Networking.build/Objects-normal/arm64/Networking-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/TK/Desktop/IOS Packages/Networking/build/Networking.build/Release-iphoneos/Networking.build/Objects-normal/arm64/Networking-primary.swiftdeps"
+  },
+  "/Users/TK/Desktop/IOS Packages/Networking/Networking/HTTPMethod.swift" : {
+    "index-unit-output-path" : "/Networking.build/Release-iphoneos/Networking.build/Objects-normal/arm64/HTTPMethod.o",
+    "llvm-bc" : "/Users/TK/Desktop/IOS Packages/Networking/build/Networking.build/Release-iphoneos/Networking.build/Objects-normal/arm64/HTTPMethod.bc",
+    "object" : "/Users/TK/Desktop/IOS Packages/Networking/build/Networking.build/Release-iphoneos/Networking.build/Objects-normal/arm64/HTTPMethod.o"
+  },
+  "/Users/TK/Desktop/IOS Packages/Networking/Networking/NetworkEndpoint.swift" : {
+    "index-unit-output-path" : "/Networking.build/Release-iphoneos/Networking.build/Objects-normal/arm64/NetworkEndpoint.o",
+    "llvm-bc" : "/Users/TK/Desktop/IOS Packages/Networking/build/Networking.build/Release-iphoneos/Networking.build/Objects-normal/arm64/NetworkEndpoint.bc",
+    "object" : "/Users/TK/Desktop/IOS Packages/Networking/build/Networking.build/Release-iphoneos/Networking.build/Objects-normal/arm64/NetworkEndpoint.o"
+  },
+  "/Users/TK/Desktop/IOS Packages/Networking/Networking/NetworkError.swift" : {
+    "index-unit-output-path" : "/Networking.build/Release-iphoneos/Networking.build/Objects-normal/arm64/NetworkError.o",
+    "llvm-bc" : "/Users/TK/Desktop/IOS Packages/Networking/build/Networking.build/Release-iphoneos/Networking.build/Objects-normal/arm64/NetworkError.bc",
+    "object" : "/Users/TK/Desktop/IOS Packages/Networking/build/Networking.build/Release-iphoneos/Networking.build/Objects-normal/arm64/NetworkError.o"
+  },
+  "/Users/TK/Desktop/IOS Packages/Networking/Networking/NetworkManager.swift" : {
+    "index-unit-output-path" : "/Networking.build/Release-iphoneos/Networking.build/Objects-normal/arm64/NetworkManager.o",
+    "llvm-bc" : "/Users/TK/Desktop/IOS Packages/Networking/build/Networking.build/Release-iphoneos/Networking.build/Objects-normal/arm64/NetworkManager.bc",
+    "object" : "/Users/TK/Desktop/IOS Packages/Networking/build/Networking.build/Release-iphoneos/Networking.build/Objects-normal/arm64/NetworkManager.o"
+  },
+  "/Users/TK/Desktop/IOS Packages/Networking/Networking/Networking.swift" : {
+    "index-unit-output-path" : "/Networking.build/Release-iphoneos/Networking.build/Objects-normal/arm64/Networking-c9e053515c227561069bdcd8c89edb43.o",
+    "llvm-bc" : "/Users/TK/Desktop/IOS Packages/Networking/build/Networking.build/Release-iphoneos/Networking.build/Objects-normal/arm64/Networking-c9e053515c227561069bdcd8c89edb43.bc",
+    "object" : "/Users/TK/Desktop/IOS Packages/Networking/build/Networking.build/Release-iphoneos/Networking.build/Objects-normal/arm64/Networking-c9e053515c227561069bdcd8c89edb43.o"
+  }
+}

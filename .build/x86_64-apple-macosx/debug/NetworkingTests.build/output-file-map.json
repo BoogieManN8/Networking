@@ -1,0 +1,12 @@
+{
+  "": {
+    "swift-dependencies": "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/NetworkingTests.build/master.swiftdeps"
+  },
+  "/Users/TK/Desktop/IOS Packages/Networking/NetworkingTests/NetworkingTests.swift": {
+    "dependencies": "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/NetworkingTests.build/NetworkingTests.d",
+    "object": "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/NetworkingTests.build/NetworkingTests.swift.o",
+    "swiftmodule": "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/NetworkingTests.build/NetworkingTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/NetworkingTests.build/NetworkingTests.swiftdeps",
+    "diagnostics": "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/NetworkingTests.build/NetworkingTests.dia"
+  }
+}

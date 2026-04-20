@@ -1,0 +1,3 @@
+module Networking {
+    header "/Users/TK/Desktop/IOS Packages/Networking/.build/x86_64-apple-macosx/debug/Networking.build/include/Networking-Swift.h"
+}
