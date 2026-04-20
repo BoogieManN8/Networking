@@ -55,7 +55,7 @@ public class NetworkManager {
         self.encoder = JSONEncoder()
     }
    
-    // MARK: - Request with Decoding
+    
     public func request<T: Decodable>(_ endpoint: any NetworkEndpoint) async throws -> T {
         let request = try buildRequest(for: endpoint)
         let (data, response) = try await session.data(for: request)
@@ -68,7 +68,7 @@ public class NetworkManager {
         }
     }
    
-    // MARK: - Request without Decoding (fire-and-forget)
+    
     public func request(_ endpoint: any NetworkEndpoint) async throws {
         let request = try buildRequest(for: endpoint)
         let (_, response) = try await session.data(for: request)
@@ -82,7 +82,7 @@ public class NetworkManager {
         return data
     }
    
-    // MARK: - Private Helpers
+    
     private func buildRequest(for endpoint: any NetworkEndpoint) throws -> URLRequest {
         var url = baseURL.appendingPathComponent(endpoint.path)
        
@@ -126,7 +126,7 @@ public class NetworkManager {
     }
 }
 
-// MARK: - AnyEncodable (private helper)
+
 private struct AnyEncodable: Encodable {
     private let encodeClosure: (Encoder) throws -> Void
    
