@@ -35,8 +35,9 @@ final class NetworkingTests: XCTestCase {
     
     var networkManager: NetworkManager!
     
-    override func setUp() {
-        super.setUp()
+    override func setUpWithError() throws {
+        try super.setUpWithError()
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["NETWORKING_LIVE_TESTS"] == "1", "Live network test, set NETWORKING_LIVE_TESTS=1")
         let baseURL = URL(string: "https://jsonplaceholder.typicode.com")!
         networkManager = NetworkManager(baseURL: baseURL)
     }

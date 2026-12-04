@@ -7,7 +7,7 @@
 
 import Foundation
 
-public class NetworkManager {
+public final class NetworkManager: Sendable {
    
     private let baseURL: URL
     private let session: URLSession
@@ -15,50 +15,41 @@ public class NetworkManager {
     private let encoder: JSONEncoder
     private let deviceSecret: String?
     private let logger: LogManager?
+    private let adapters: [any RequestAdapter]
    
+    /// - Parameters:
+    ///   - decoder: Defaults to a decoder that reads ISO 8601 dates with or without fractional seconds.
+    ///   - encoder: Defaults to a plain `JSONEncoder`.
+    ///   - adapters: Applied in order to every request and websocket handshake.
     public init(
         baseURL: URL,
         session: URLSession = .shared,
+        decoder: JSONDecoder? = nil,
+        encoder: JSONEncoder? = nil,
         deviceSecret: String? = nil,
-        logger: LogManager? = nil
+        logger: LogManager? = nil,
+        adapters: [any RequestAdapter] = []
     ) {
         self.baseURL = baseURL
         self.session = session
+        self.decoder = decoder ?? Self.makeDefaultDecoder()
+        self.encoder = encoder ?? JSONEncoder()
         self.deviceSecret = deviceSecret
         self.logger = logger
-       
-        self.decoder = JSONDecoder()
-        self.decoder.dateDecodingStrategy = .custom { decoder in
+        self.adapters = adapters
+    }
+   
+    static func makeDefaultDecoder() -> JSONDecoder {
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .custom { decoder in
             let container = try decoder.singleValueContainer()
             let dateString = try container.decode(String.self)
-           
-            let isoFormatter = ISO8601DateFormatter()
-           
-            // Try with fractional seconds
-            isoFormatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
-            if let date = isoFormatter.date(from: dateString) {
+            if let date = DateFormats.parse(dateString) {
                 return date
             }
-           
-            // Try without fractional seconds
-            isoFormatter.formatOptions = [.withInternetDateTime]
-            if let date = isoFormatter.date(from: dateString) {
-                return date
-            }
-           
-            // Fallback for space-separated format
-            let fallbackFormatter = DateFormatter()
-            fallbackFormatter.locale = Locale(identifier: "en_US_POSIX")
-            fallbackFormatter.timeZone = TimeZone(secondsFromGMT: 0)
-            fallbackFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss.SSSSSSZZZZZ"
-            if let date = fallbackFormatter.date(from: dateString) {
-                return date
-            }
-           
             throw DecodingError.dataCorruptedError(in: container, debugDescription: "Cannot decode date string \(dateString)")
         }
-       
-        self.encoder = JSONEncoder()
+        return decoder
     }
    
     // MARK: - WebSocket
@@ -67,7 +58,12 @@ public class NetworkManager {
     /// - Parameter endpoint: The WebSocket endpoint configuration.
     /// - Returns: An actor-isolated WebSocketConnection.
     public func webSocket(endpoint: any WebSocketEndpoint) -> WebSocketConnection {
-        let url = baseURL.appendingPathComponent(endpoint.path)
+        var url = baseURL.appendingPathComponent(endpoint.path)
+        if let queryItems = endpoint.queryItems, !queryItems.isEmpty,
+           var components = URLComponents(url: url, resolvingAgainstBaseURL: true) {
+            components.queryItems = queryItems
+            url = components.url ?? url
+        }
         return WebSocketConnection(
             url: url,
             endpoint: endpoint,
@@ -75,16 +71,14 @@ public class NetworkManager {
             encoder: encoder,
             decoder: decoder,
             deviceSecret: deviceSecret,
-            logger: logger
+            logger: logger,
+            adapters: adapters
         )
     }
    
     
     public func request<T: Decodable>(_ endpoint: any NetworkEndpoint) async throws -> T {
-        let request = try buildRequest(for: endpoint)
-        let (data, response) = try await session.data(for: request)
-        try validateResponse(response)
-       
+        let data = try await requestRaw(endpoint)
         do {
             return try decoder.decode(T.self, from: data)
         } catch {
@@ -94,20 +88,25 @@ public class NetworkManager {
    
     
     public func request(_ endpoint: any NetworkEndpoint) async throws {
-        let request = try buildRequest(for: endpoint)
-        let (_, response) = try await session.data(for: request)
-        try validateResponse(response)
+        _ = try await requestRaw(endpoint)
     }
    
     public func requestRaw(_ endpoint: any NetworkEndpoint) async throws -> Data {
-        let request = try buildRequest(for: endpoint)
-        let (data, response) = try await session.data(for: request)
-        try validateResponse(response)
+        let request = try await buildRequest(for: endpoint)
+        let (data, response): (Data, URLResponse)
+        do {
+            (data, response) = try await session.data(for: request)
+        } catch is CancellationError {
+            throw NetworkError.cancelled
+        } catch let error as URLError where error.code == .cancelled {
+            throw NetworkError.cancelled
+        }
+        try validateResponse(response, data: data)
         return data
     }
    
     
-    private func buildRequest(for endpoint: any NetworkEndpoint) throws -> URLRequest {
+    private func buildRequest(for endpoint: any NetworkEndpoint) async throws -> URLRequest {
         var url = baseURL.appendingPathComponent(endpoint.path)
        
         // Add query items if any
@@ -126,26 +125,30 @@ public class NetworkManager {
         var request = URLRequest(url: url)
         request.httpMethod = endpoint.method.rawValue
        
-        // Build headers (always force JSON content-type/accept)
-        var headers = endpoint.headers ?? [:]
-        headers["Content-Type"] = "application/json"
-        headers["Accept"] = "application/json"
-        request.allHTTPHeaderFields = headers
+        // JSON by default; caller headers win
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        endpoint.headers?.forEach { request.setValue($1, forHTTPHeaderField: $0) }
        
         if let body = endpoint.body {
             request.httpBody = try encoder.encode(AnyEncodable(body))
+            if request.value(forHTTPHeaderField: "Content-Type") == nil {
+                request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            }
         }
        
+        for adapter in adapters {
+            request = try await adapter.adapt(request)
+        }
         return request
     }
    
-    private func validateResponse(_ response: URLResponse) throws {
+    private func validateResponse(_ response: URLResponse, data: Data) throws {
         guard let httpResponse = response as? HTTPURLResponse else {
             throw NetworkError.unknown(URLError(.badServerResponse))
         }
        
         guard (200...299).contains(httpResponse.statusCode) else {
-            throw NetworkError.serverError(statusCode: httpResponse.statusCode)
+            throw NetworkError.serverError(statusCode: httpResponse.statusCode, body: data)
         }
     }
 }
@@ -162,5 +165,34 @@ private struct AnyEncodable: Encodable {
    
     func encode(to encoder: Encoder) throws {
         try encodeClosure(encoder)
+    }
+}
+
+/// Date formatters are expensive to create, so they are built once and shared.
+/// Formatters are thread-safe for parsing on all supported OS versions.
+private enum DateFormats {
+    nonisolated(unsafe) static let isoFractional: ISO8601DateFormatter = {
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        return formatter
+    }()
+    
+    nonisolated(unsafe) static let iso: ISO8601DateFormatter = {
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime]
+        return formatter
+    }()
+    
+    // Space-separated fallback, e.g. "2026-04-21 10:00:00.000000+00:00"
+    static let fallback: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.timeZone = TimeZone(secondsFromGMT: 0)
+        formatter.dateFormat = "yyyy-MM-dd HH:mm:ss.SSSSSSZZZZZ"
+        return formatter
+    }()
+    
+    static func parse(_ string: String) -> Date? {
+        isoFractional.date(from: string) ?? iso.date(from: string) ?? fallback.date(from: string)
     }
 }
