@@ -7,7 +7,7 @@
 
 import Foundation
 
-public class NetworkManager {
+public final class NetworkManager: Sendable {
    
     private let baseURL: URL
     private let session: URLSession
@@ -16,49 +16,36 @@ public class NetworkManager {
     private let deviceSecret: String?
     private let logger: LogManager?
    
+    /// - Parameters:
+    ///   - decoder: Defaults to a decoder that reads ISO 8601 dates with or without fractional seconds.
+    ///   - encoder: Defaults to a plain `JSONEncoder`.
     public init(
         baseURL: URL,
         session: URLSession = .shared,
+        decoder: JSONDecoder? = nil,
+        encoder: JSONEncoder? = nil,
         deviceSecret: String? = nil,
         logger: LogManager? = nil
     ) {
         self.baseURL = baseURL
         self.session = session
+        self.decoder = decoder ?? Self.makeDefaultDecoder()
+        self.encoder = encoder ?? JSONEncoder()
         self.deviceSecret = deviceSecret
         self.logger = logger
-       
-        self.decoder = JSONDecoder()
-        self.decoder.dateDecodingStrategy = .custom { decoder in
+    }
+   
+    private static func makeDefaultDecoder() -> JSONDecoder {
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .custom { decoder in
             let container = try decoder.singleValueContainer()
             let dateString = try container.decode(String.self)
-           
-            let isoFormatter = ISO8601DateFormatter()
-           
-            // Try with fractional seconds
-            isoFormatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
-            if let date = isoFormatter.date(from: dateString) {
+            if let date = DateFormats.parse(dateString) {
                 return date
             }
-           
-            // Try without fractional seconds
-            isoFormatter.formatOptions = [.withInternetDateTime]
-            if let date = isoFormatter.date(from: dateString) {
-                return date
-            }
-           
-            // Fallback for space-separated format
-            let fallbackFormatter = DateFormatter()
-            fallbackFormatter.locale = Locale(identifier: "en_US_POSIX")
-            fallbackFormatter.timeZone = TimeZone(secondsFromGMT: 0)
-            fallbackFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss.SSSSSSZZZZZ"
-            if let date = fallbackFormatter.date(from: dateString) {
-                return date
-            }
-           
             throw DecodingError.dataCorruptedError(in: container, debugDescription: "Cannot decode date string \(dateString)")
         }
-       
-        self.encoder = JSONEncoder()
+        return decoder
     }
    
     // MARK: - WebSocket
@@ -162,5 +149,34 @@ private struct AnyEncodable: Encodable {
    
     func encode(to encoder: Encoder) throws {
         try encodeClosure(encoder)
+    }
+}
+
+/// Date formatters are expensive to create, so they are built once and shared.
+/// Formatters are thread-safe for parsing on all supported OS versions.
+private enum DateFormats {
+    nonisolated(unsafe) static let isoFractional: ISO8601DateFormatter = {
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        return formatter
+    }()
+    
+    nonisolated(unsafe) static let iso: ISO8601DateFormatter = {
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime]
+        return formatter
+    }()
+    
+    // Space-separated fallback, e.g. "2026-04-21 10:00:00.000000+00:00"
+    static let fallback: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.timeZone = TimeZone(secondsFromGMT: 0)
+        formatter.dateFormat = "yyyy-MM-dd HH:mm:ss.SSSSSSZZZZZ"
+        return formatter
+    }()
+    
+    static func parse(_ string: String) -> Date? {
+        isoFractional.date(from: string) ?? iso.date(from: string) ?? fallback.date(from: string)
     }
 }
