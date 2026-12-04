@@ -68,10 +68,7 @@ public final class NetworkManager: Sendable {
    
     
     public func request<T: Decodable>(_ endpoint: any NetworkEndpoint) async throws -> T {
-        let request = try buildRequest(for: endpoint)
-        let (data, response) = try await session.data(for: request)
-        try validateResponse(response)
-       
+        let data = try await requestRaw(endpoint)
         do {
             return try decoder.decode(T.self, from: data)
         } catch {
@@ -81,15 +78,20 @@ public final class NetworkManager: Sendable {
    
     
     public func request(_ endpoint: any NetworkEndpoint) async throws {
-        let request = try buildRequest(for: endpoint)
-        let (_, response) = try await session.data(for: request)
-        try validateResponse(response)
+        _ = try await requestRaw(endpoint)
     }
    
     public func requestRaw(_ endpoint: any NetworkEndpoint) async throws -> Data {
         let request = try buildRequest(for: endpoint)
-        let (data, response) = try await session.data(for: request)
-        try validateResponse(response)
+        let (data, response): (Data, URLResponse)
+        do {
+            (data, response) = try await session.data(for: request)
+        } catch is CancellationError {
+            throw NetworkError.cancelled
+        } catch let error as URLError where error.code == .cancelled {
+            throw NetworkError.cancelled
+        }
+        try validateResponse(response, data: data)
         return data
     }
    
@@ -126,13 +128,13 @@ public final class NetworkManager: Sendable {
         return request
     }
    
-    private func validateResponse(_ response: URLResponse) throws {
+    private func validateResponse(_ response: URLResponse, data: Data) throws {
         guard let httpResponse = response as? HTTPURLResponse else {
             throw NetworkError.unknown(URLError(.badServerResponse))
         }
        
         guard (200...299).contains(httpResponse.statusCode) else {
-            throw NetworkError.serverError(statusCode: httpResponse.statusCode)
+            throw NetworkError.serverError(statusCode: httpResponse.statusCode, body: data)
         }
     }
 }
