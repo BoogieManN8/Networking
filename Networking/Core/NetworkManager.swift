@@ -66,7 +66,8 @@ public final class NetworkManager: Sendable {
             encoder: encoder,
             decoder: decoder,
             deviceSecret: deviceSecret,
-            logger: logger
+            logger: logger,
+            adapters: adapters
         )
     }
    
