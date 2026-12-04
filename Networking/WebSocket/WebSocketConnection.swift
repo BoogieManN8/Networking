@@ -373,11 +373,3 @@ private extension WebSocketMessage {
     }
 }
 
-// MARK: - LogManager async shim (actor safety)
-
-private extension LogManager {
-    nonisolated func log(_ message: String) {
-        // LogManager is thread-safe internally via the implementation in LogManager.swift
-        // This shim matches the logger dependency in WebSocketConnection
-    }
-}

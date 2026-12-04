@@ -58,7 +58,12 @@ public final class NetworkManager: Sendable {
     /// - Parameter endpoint: The WebSocket endpoint configuration.
     /// - Returns: An actor-isolated WebSocketConnection.
     public func webSocket(endpoint: any WebSocketEndpoint) -> WebSocketConnection {
-        let url = baseURL.appendingPathComponent(endpoint.path)
+        var url = baseURL.appendingPathComponent(endpoint.path)
+        if let queryItems = endpoint.queryItems, !queryItems.isEmpty,
+           var components = URLComponents(url: url, resolvingAgainstBaseURL: true) {
+            components.queryItems = queryItems
+            url = components.url ?? url
+        }
         return WebSocketConnection(
             url: url,
             endpoint: endpoint,

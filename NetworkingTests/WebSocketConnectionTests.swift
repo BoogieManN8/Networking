@@ -136,6 +136,30 @@ final class WebSocketConnectionTests: XCTestCase {
         return false
     }
     
+    func testQueryItemsReachTheHandshakeURL() async throws {
+        struct Streams: WebSocketEndpoint {
+            var path: String { "api/v2/ws/public" }
+            var queryItems: [URLQueryItem]? { [URLQueryItem(name: "stream", value: "btcusdt.trades")] }
+            var pingInterval: TimeInterval? { nil }
+            var reconnectPolicy: WebSocketReconnectPolicy { WebSocketReconnectPolicy(maxAttempts: 0) }
+        }
+        final class Capture: RequestAdapter, @unchecked Sendable {
+            let lock = NSLock()
+            var url: URL?
+            func adapt(_ request: URLRequest) async throws -> URLRequest {
+                lock.withLock { url = request.url }
+                throw URLError(.cancelled)
+            }
+        }
+        let capture = Capture()
+        let connection = NetworkManager(baseURL: URL(string: "ws://127.0.0.1:1")!, adapters: [capture]).webSocket(endpoint: Streams())
+        await connection.connect()
+        let captured = await eventually { capture.lock.withLock { capture.url } != nil }
+        XCTAssertTrue(captured)
+        XCTAssertEqual(capture.lock.withLock { capture.url?.absoluteString }, "ws://127.0.0.1:1/api/v2/ws/public?stream=btcusdt.trades")
+        await connection.disconnect()
+    }
+
     func testReconnectDelayHasJitterWithinBounds() {
         let policy = WebSocketReconnectPolicy(maxAttempts: 5, baseDelay: 2, maxDelay: 30)
         for _ in 0..<200 {
