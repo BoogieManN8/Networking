@@ -10,6 +10,11 @@ import XCTest
 
 final class BinanceWebSocketTests: XCTestCase {
     
+    override func setUpWithError() throws {
+        try super.setUpWithError()
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["NETWORKING_LIVE_TESTS"] == "1", "Live network test, set NETWORKING_LIVE_TESTS=1")
+    }
+    
     // MARK: - Binance Models
     
     struct BinanceKlineResponse: Codable {

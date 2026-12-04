@@ -73,6 +73,50 @@ try await network.request(MyAPI.createUser(name: "John", email: "john@example.co
 let data = try await network.requestRaw(MyAPI.getUsers)
 ```
 
+#### Headers
+
+Every request sends `Accept: application/json`, and `Content-Type: application/json` when it has a body. Headers set by the endpoint win over these defaults.
+
+#### Request Adapters
+
+Adapters change the final request right before it is sent, in the order given. They also run on the websocket handshake, and again on every reconnect.
+
+```swift
+struct CSRFAdapter: RequestAdapter {
+    let token: @Sendable () async -> String?
+
+    func adapt(_ request: URLRequest) async throws -> URLRequest {
+        var request = request
+        if let token = await token() {
+            request.setValue(token, forHTTPHeaderField: "X-CSRF-Token")
+        }
+        return request
+    }
+}
+
+let network = NetworkManager(baseURL: baseURL, adapters: [CSRFAdapter(token: { await session.csrfToken })])
+```
+
+You can also pass your own `decoder:` and `encoder:`. The default decoder reads ISO 8601 dates with or without fractional seconds.
+
+#### Errors
+
+A non-2xx response throws `NetworkError.serverError(statusCode:body:)`. Decode the body to read the server's error codes:
+
+```swift
+struct APIErrors: Decodable { let errors: [String] }
+
+do {
+    try await network.request(MyAPI.createUser(name: "John", email: "john@example.com"))
+} catch let error as NetworkError {
+    if let codes = error.decodeBody(APIErrors.self)?.errors {
+        print(codes) // ["identity.session.missing_otp"]
+    }
+}
+```
+
+A cancelled request throws `NetworkError.cancelled`. A response that does not match the type throws `NetworkError.decodingFailed`.
+
 ### 4. WebSocket Connections
 
 The package provides a robust, actor-isolated WebSocket connection manager with automatic reconnection and keep-alive support.
@@ -105,6 +149,23 @@ try await connection.send(text: "subscribe:AAPL")
 try await connection.send(MyMessage(action: "unsubscribe"))
 ```
 
+#### Subscriptions
+
+Subscriptions are sent as soon as the connection is open, and sent again after every reconnect.
+
+```swift
+await connection.subscribe(.text(#"{"event":"subscribe","streams":["btcusdt.trades"]}"#))
+// Stop re-sending it (sends nothing; send your own unsubscribe message)
+await connection.removeSubscription(.text(#"{"event":"subscribe","streams":["btcusdt.trades"]}"#))
+```
+
+#### Reconnects and Keep-Alive
+
+- The connection pings every `pingInterval` seconds. A failed or late pong reconnects.
+- Reconnect delays grow exponentially with random jitter, up to `reconnectPolicy.maxAttempts`. The counter resets after each successful connect.
+- `disconnect()` stops reconnecting and finishes the message stream. `connect()` and `disconnect()` are safe to call repeatedly, e.g. when the app goes to the background and back.
+- Each `connect()` returns a new stream and finishes the previous one, so read from the stream it returns. Subscriptions are kept across `disconnect()`.
+
 ## Testing
 
 The package includes a comprehensive test suite in the `NetworkingTests` directory. You can run these tests in Xcode using Cmd+U or via the command line.
@@ -112,3 +173,5 @@ The package includes a comprehensive test suite in the `NetworkingTests` directo
 ```bash
 swift test
 ```
+
+Tests run offline. Tests that hit real servers are skipped unless you set `NETWORKING_LIVE_TESTS=1`.
