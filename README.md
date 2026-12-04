@@ -164,6 +164,7 @@ await connection.removeSubscription(.text(#"{"event":"subscribe","streams":["btc
 - The connection pings every `pingInterval` seconds. A failed or late pong reconnects.
 - Reconnect delays grow exponentially with random jitter, up to `reconnectPolicy.maxAttempts`. The counter resets after each successful connect.
 - `disconnect()` stops reconnecting and finishes the message stream. `connect()` and `disconnect()` are safe to call repeatedly, e.g. when the app goes to the background and back.
+- Each `connect()` returns a new stream and finishes the previous one, so read from the stream it returns. Subscriptions are kept across `disconnect()`.
 
 ## Testing
 

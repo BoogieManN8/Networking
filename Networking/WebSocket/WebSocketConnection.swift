@@ -113,9 +113,12 @@ public actor WebSocketConnection {
     }
 
     /// Sends `message` now if connected, and again after every reconnect.
+    /// Stored once, even if subscribed again. Kept across ``disconnect()``.
     /// A failed send is not thrown: the connection reconnects and sends it then.
     public func subscribe(_ message: WebSocketMessage) async {
-        subscriptions.append(message)
+        if !subscriptions.contains(message) {
+            subscriptions.append(message)
+        }
         guard state == .connected, let task else { return }
         do {
             try await task.send(message.raw)
@@ -265,7 +268,10 @@ public actor WebSocketConnection {
     private func receive(from socket: URLSessionWebSocketTask) async throws {
         while true {
             let message: WebSocketMessage
-            switch try await socket.receive() {
+            let raw = try await socket.receive()
+            // A late frame from a socket that disconnect() closed must not reach the next stream
+            try Task.checkCancellation()
+            switch raw {
             case .string(let text):
                 logger?.log("WebSocket ↓ text (\(text.count) chars)")
                 message = .text(text)

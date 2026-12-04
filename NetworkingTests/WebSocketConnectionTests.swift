@@ -151,6 +151,7 @@ final class WebSocketConnectionTests: XCTestCase {
         let server = try LocalWebSocketServer()
         let connection = makeConnection(try await server.url(), adapters: [TokenAdapter()])
         await connection.subscribe(.text("sub-a"))
+        await connection.subscribe(.text("sub-a")) // stored once
         _ = await connection.connect()
         
         let connected = await eventually { server.received == ["sub-a"] }
