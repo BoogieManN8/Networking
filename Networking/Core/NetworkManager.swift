@@ -15,17 +15,20 @@ public final class NetworkManager: Sendable {
     private let encoder: JSONEncoder
     private let deviceSecret: String?
     private let logger: LogManager?
+    private let adapters: [any RequestAdapter]
    
     /// - Parameters:
     ///   - decoder: Defaults to a decoder that reads ISO 8601 dates with or without fractional seconds.
     ///   - encoder: Defaults to a plain `JSONEncoder`.
+    ///   - adapters: Applied in order to every request and websocket handshake.
     public init(
         baseURL: URL,
         session: URLSession = .shared,
         decoder: JSONDecoder? = nil,
         encoder: JSONEncoder? = nil,
         deviceSecret: String? = nil,
-        logger: LogManager? = nil
+        logger: LogManager? = nil,
+        adapters: [any RequestAdapter] = []
     ) {
         self.baseURL = baseURL
         self.session = session
@@ -33,9 +36,10 @@ public final class NetworkManager: Sendable {
         self.encoder = encoder ?? JSONEncoder()
         self.deviceSecret = deviceSecret
         self.logger = logger
+        self.adapters = adapters
     }
    
-    private static func makeDefaultDecoder() -> JSONDecoder {
+    static func makeDefaultDecoder() -> JSONDecoder {
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .custom { decoder in
             let container = try decoder.singleValueContainer()
@@ -82,7 +86,7 @@ public final class NetworkManager: Sendable {
     }
    
     public func requestRaw(_ endpoint: any NetworkEndpoint) async throws -> Data {
-        let request = try buildRequest(for: endpoint)
+        let request = try await buildRequest(for: endpoint)
         let (data, response): (Data, URLResponse)
         do {
             (data, response) = try await session.data(for: request)
@@ -96,7 +100,7 @@ public final class NetworkManager: Sendable {
     }
    
     
-    private func buildRequest(for endpoint: any NetworkEndpoint) throws -> URLRequest {
+    private func buildRequest(for endpoint: any NetworkEndpoint) async throws -> URLRequest {
         var url = baseURL.appendingPathComponent(endpoint.path)
        
         // Add query items if any
@@ -115,16 +119,20 @@ public final class NetworkManager: Sendable {
         var request = URLRequest(url: url)
         request.httpMethod = endpoint.method.rawValue
        
-        // Build headers (always force JSON content-type/accept)
-        var headers = endpoint.headers ?? [:]
-        headers["Content-Type"] = "application/json"
-        headers["Accept"] = "application/json"
-        request.allHTTPHeaderFields = headers
+        // JSON by default; caller headers win
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        endpoint.headers?.forEach { request.setValue($1, forHTTPHeaderField: $0) }
        
         if let body = endpoint.body {
             request.httpBody = try encoder.encode(AnyEncodable(body))
+            if request.value(forHTTPHeaderField: "Content-Type") == nil {
+                request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            }
         }
        
+        for adapter in adapters {
+            request = try await adapter.adapt(request)
+        }
         return request
     }
    

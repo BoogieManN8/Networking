@@ -58,8 +58,55 @@ final class NetworkManagerTests: XCTestCase {
         StubURLProtocol.lastRequest = nil
     }
     
-    private func makeManager() -> NetworkManager {
-        NetworkManager(baseURL: URL(string: "https://example.test/api")!, session: session)
+    struct HeaderAdapter: RequestAdapter {
+        let name: String
+        let value: String
+        
+        func adapt(_ request: URLRequest) async throws -> URLRequest {
+            var request = request
+            // Appends, so the order adapters ran in is visible in the header
+            let current = request.value(forHTTPHeaderField: name).map { $0 + "," } ?? ""
+            request.setValue(current + value, forHTTPHeaderField: name)
+            return request
+        }
+    }
+    
+    private func makeManager(adapters: [any RequestAdapter] = []) -> NetworkManager {
+        NetworkManager(baseURL: URL(string: "https://example.test/api")!, session: session, adapters: adapters)
+    }
+    
+    func testDefaultHeaders() async throws {
+        try await makeManager().request(Endpoint())
+        let request = try XCTUnwrap(StubURLProtocol.lastRequest)
+        XCTAssertEqual(request.value(forHTTPHeaderField: "Accept"), "application/json")
+        XCTAssertNil(request.value(forHTTPHeaderField: "Content-Type"))
+        
+        try await makeManager().request(Endpoint(method: .post, body: Item(id: 1)))
+        XCTAssertEqual(StubURLProtocol.lastRequest?.value(forHTTPHeaderField: "Content-Type"), "application/json")
+    }
+    
+    func testCallerHeadersAreKept() async throws {
+        let headers = ["Accept": "text/plain", "Content-Type": "application/x-www-form-urlencoded", "X-CSRF-Token": "abc"]
+        try await makeManager().request(Endpoint(method: .post, headers: headers, body: Item(id: 1)))
+        let request = try XCTUnwrap(StubURLProtocol.lastRequest)
+        XCTAssertEqual(request.value(forHTTPHeaderField: "Accept"), "text/plain")
+        XCTAssertEqual(request.value(forHTTPHeaderField: "Content-Type"), "application/x-www-form-urlencoded")
+        XCTAssertEqual(request.value(forHTTPHeaderField: "X-CSRF-Token"), "abc")
+    }
+    
+    func testAdaptersRunInOrderAfterHeaders() async throws {
+        let adapters = [HeaderAdapter(name: "X-Trace", value: "first"), HeaderAdapter(name: "X-Trace", value: "second")]
+        try await makeManager(adapters: adapters).request(Endpoint(headers: ["X-Trace": "endpoint"]))
+        XCTAssertEqual(StubURLProtocol.lastRequest?.value(forHTTPHeaderField: "X-Trace"), "endpoint,first,second")
+    }
+    
+    func testDefaultDecoderReadsDates() throws {
+        struct Stamp: Decodable { let at: Date }
+        let decoder = NetworkManager.makeDefaultDecoder()
+        for string in ["2026-04-21T10:00:00Z", "2026-04-21T10:00:00.123Z", "2026-04-21 10:00:00.000000+00:00"] {
+            let stamp = try decoder.decode(Stamp.self, from: Data(#"{"at":"\#(string)"}"#.utf8))
+            XCTAssertEqual(stamp.at.timeIntervalSince1970, 1776765600, accuracy: 1)
+        }
     }
     
     func testDecodesResponse() async throws {
