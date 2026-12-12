@@ -8,10 +8,8 @@
 import XCTest
 @testable import Networking
 
-/// Answers every request in-process, so these tests never touch the network.
 final class StubURLProtocol: URLProtocol, @unchecked Sendable {
     
-    /// Returns status and body for a request, or `nil` to never answer (used for cancellation).
     nonisolated(unsafe) static var handler: (@Sendable (URLRequest) -> (Int, Data)?)?
     nonisolated(unsafe) static var lastRequest: URLRequest?
     
@@ -43,7 +41,7 @@ final class NetworkManagerTests: XCTestCase {
         let id: Int
     }
     
-    struct BarongErrors: Decodable {
+    struct APIErrors: Decodable {
         let errors: [String]
     }
     
@@ -64,7 +62,6 @@ final class NetworkManagerTests: XCTestCase {
         
         func adapt(_ request: URLRequest) async throws -> URLRequest {
             var request = request
-            // Appends, so the order adapters ran in is visible in the header
             let current = request.value(forHTTPHeaderField: name).map { $0 + "," } ?? ""
             request.setValue(current + value, forHTTPHeaderField: name)
             return request
@@ -115,14 +112,14 @@ final class NetworkManagerTests: XCTestCase {
     }
     
     func testServerErrorCarriesStatusAndBody() async {
-        StubURLProtocol.handler = { _ in (401, Data(#"{"errors":["identity.session.missing_otp"]}"#.utf8)) }
+        StubURLProtocol.handler = { _ in (401, Data(#"{"errors":["user.not_found"]}"#.utf8)) }
         do {
             let _: Item = try await makeManager().request(Endpoint())
             XCTFail("Expected an error")
         } catch let error as NetworkError {
             guard case .serverError(let status, _) = error else { return XCTFail("Got \(error)") }
             XCTAssertEqual(status, 401)
-            XCTAssertEqual(error.decodeBody(BarongErrors.self)?.errors, ["identity.session.missing_otp"])
+            XCTAssertEqual(error.decodeBody(APIErrors.self)?.errors, ["user.not_found"])
         } catch {
             XCTFail("Got \(error)")
         }
@@ -135,7 +132,7 @@ final class NetworkManagerTests: XCTestCase {
             XCTFail("Expected an error")
         } catch let error as NetworkError {
             guard case .decodingFailed = error else { return XCTFail("Got \(error)") }
-            XCTAssertNil(error.decodeBody(BarongErrors.self))
+            XCTAssertNil(error.decodeBody(APIErrors.self))
         } catch {
             XCTFail("Got \(error)")
         }

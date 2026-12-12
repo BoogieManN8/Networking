@@ -1,14 +1,14 @@
 # Networking
 
-A lightweight, generic networking layer for Swift built on top of URLSession. This package provides a clean way to define endpoints and execute type-safe network requests using modern async/await syntax.
+A small networking layer for Swift on top of URLSession. You describe endpoints with a protocol and call them with async/await, getting typed results back. It also has a WebSocket client that reconnects on its own.
 
 ## Features
 
-- **Generic & Type-Safe**: Leverages Swift's Generics and Codable for seamless request/response handling.
-- **Endpoint Protocol**: Define your API surface using a structured protocol that encapsulates paths, methods, headers, and query items.
-- **Modern Concurrency**: Uses async/await for predictable and readable network code.
-- **Zero Dependencies**: Built entirely on standard Foundation components.
-- **Resilient Decoding**: Includes a custom date decoding strategy to handle common ISO8601 and fallback date formats.
+- **Typed**: requests and responses use generics and Codable.
+- **Endpoint protocol**: path, method, headers, query items and body in one place per endpoint.
+- **async/await**: no callbacks. `NetworkManager` is `Sendable`.
+- **No dependencies**: Foundation only.
+- **Dates**: the default decoder reads ISO 8601 dates with or without fractional seconds, and also the space separated form `2026-04-21 10:00:00.000000+00:00`. Date formatters are built once and shared.
 
 ## Usage
 
@@ -79,7 +79,7 @@ Every request sends `Accept: application/json`, and `Content-Type: application/j
 
 #### Request Adapters
 
-Adapters change the final request right before it is sent, in the order given. They also run on the websocket handshake, and again on every reconnect.
+Adapters change the final request right before it is sent, in the order given. They also run on the websocket handshake, and again on every reconnect. They run once per attempt, so an adapter that signs requests can use a fresh nonce every time.
 
 ```swift
 struct CSRFAdapter: RequestAdapter {
@@ -101,7 +101,7 @@ You can also pass your own `decoder:` and `encoder:`. The default decoder reads 
 
 #### Errors
 
-A non-2xx response throws `NetworkError.serverError(statusCode:body:)`. Decode the body to read the server's error codes:
+A non-2xx response throws `NetworkError.serverError(statusCode:body:)`. Decode the body to read the server's error codes. `decodeBody` returns nil for other errors, or when the body does not match the type:
 
 ```swift
 struct APIErrors: Decodable { let errors: [String] }
@@ -110,7 +110,7 @@ do {
     try await network.request(MyAPI.createUser(name: "John", email: "john@example.com"))
 } catch let error as NetworkError {
     if let codes = error.decodeBody(APIErrors.self)?.errors {
-        print(codes) // ["identity.session.missing_otp"]
+        print(codes) // ["user.not_found"]
     }
 }
 ```
@@ -119,7 +119,7 @@ A cancelled request throws `NetworkError.cancelled`. A response that does not ma
 
 ### 4. WebSocket Connections
 
-The package provides a robust, actor-isolated WebSocket connection manager with automatic reconnection and keep-alive support.
+`WebSocketConnection` is an actor. It reconnects on its own and keeps the connection alive with pings.
 
 #### Define a WebSocket Endpoint
 ```swift
@@ -154,9 +154,9 @@ try await connection.send(MyMessage(action: "unsubscribe"))
 Subscriptions are sent as soon as the connection is open, and sent again after every reconnect.
 
 ```swift
-await connection.subscribe(.text(#"{"event":"subscribe","streams":["btcusdt.trades"]}"#))
+await connection.subscribe(.text(#"{"op":"subscribe","channel":"trades"}"#))
 // Stop re-sending it (sends nothing; send your own unsubscribe message)
-await connection.removeSubscription(.text(#"{"event":"subscribe","streams":["btcusdt.trades"]}"#))
+await connection.removeSubscription(.text(#"{"op":"subscribe","channel":"trades"}"#))
 ```
 
 #### Reconnects and Keep-Alive
@@ -164,11 +164,14 @@ await connection.removeSubscription(.text(#"{"event":"subscribe","streams":["btc
 - The connection pings every `pingInterval` seconds. A failed or late pong reconnects.
 - Reconnect delays grow exponentially with random jitter, up to `reconnectPolicy.maxAttempts`. The counter resets after each successful connect.
 - `disconnect()` stops reconnecting and finishes the message stream. `connect()` and `disconnect()` are safe to call repeatedly, e.g. when the app goes to the background and back.
-- Each `connect()` returns a new stream and finishes the previous one, so read from the stream it returns. Subscriptions are kept across `disconnect()`.
+- Each `connect()` returns a new stream and finishes the previous one, so read from the stream it returns. Calling it while connected or reconnecting does not open a second socket.
+- When reconnecting gives up, the message stream throws `WebSocketError.reconnectLimitReached`.
+- A subscription is stored once, even if you subscribe again. A failed send is not thrown: the connection reconnects and sends it then. Subscriptions are kept across `disconnect()`.
+- `stateStream` emits every change of `state`. `ping()` sends a ping and waits for the pong, which is handy for measuring latency.
 
 ## Testing
 
-The package includes a comprehensive test suite in the `NetworkingTests` directory. You can run these tests in Xcode using Cmd+U or via the command line.
+Tests are in `NetworkingTests`. Run them in Xcode with Cmd+U or from the command line:
 
 ```bash
 swift test

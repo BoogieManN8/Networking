@@ -17,10 +17,6 @@ public final class NetworkManager: Sendable {
     private let logger: LogManager?
     private let adapters: [any RequestAdapter]
    
-    /// - Parameters:
-    ///   - decoder: Defaults to a decoder that reads ISO 8601 dates with or without fractional seconds.
-    ///   - encoder: Defaults to a plain `JSONEncoder`.
-    ///   - adapters: Applied in order to every request and websocket handshake.
     public init(
         baseURL: URL,
         session: URLSession = .shared,
@@ -52,11 +48,7 @@ public final class NetworkManager: Sendable {
         return decoder
     }
    
-    // MARK: - WebSocket
     
-    /// Creates and returns a new WebSocket connection for the given endpoint.
-    /// - Parameter endpoint: The WebSocket endpoint configuration.
-    /// - Returns: An actor-isolated WebSocketConnection.
     public func webSocket(endpoint: any WebSocketEndpoint) -> WebSocketConnection {
         var url = baseURL.appendingPathComponent(endpoint.path)
         if let queryItems = endpoint.queryItems, !queryItems.isEmpty,
@@ -109,7 +101,6 @@ public final class NetworkManager: Sendable {
     private func buildRequest(for endpoint: any NetworkEndpoint) async throws -> URLRequest {
         var url = baseURL.appendingPathComponent(endpoint.path)
        
-        // Add query items if any
         if let queryItems = endpoint.queryItems, !queryItems.isEmpty {
             var components = URLComponents(url: url, resolvingAgainstBaseURL: true)
             components?.queryItems = queryItems
@@ -125,7 +116,6 @@ public final class NetworkManager: Sendable {
         var request = URLRequest(url: url)
         request.httpMethod = endpoint.method.rawValue
        
-        // JSON by default; caller headers win
         request.setValue("application/json", forHTTPHeaderField: "Accept")
         endpoint.headers?.forEach { request.setValue($1, forHTTPHeaderField: $0) }
        
@@ -153,7 +143,6 @@ public final class NetworkManager: Sendable {
     }
 }
 
-
 private struct AnyEncodable: Encodable {
     private let encodeClosure: (Encoder) throws -> Void
    
@@ -168,8 +157,6 @@ private struct AnyEncodable: Encodable {
     }
 }
 
-/// Date formatters are expensive to create, so they are built once and shared.
-/// Formatters are thread-safe for parsing on all supported OS versions.
 private enum DateFormats {
     nonisolated(unsafe) static let isoFractional: ISO8601DateFormatter = {
         let formatter = ISO8601DateFormatter()
@@ -183,7 +170,6 @@ private enum DateFormats {
         return formatter
     }()
     
-    // Space-separated fallback, e.g. "2026-04-21 10:00:00.000000+00:00"
     static let fallback: DateFormatter = {
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")

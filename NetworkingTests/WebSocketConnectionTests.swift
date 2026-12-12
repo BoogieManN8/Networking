@@ -9,10 +9,8 @@ import XCTest
 import Network
 @testable import Networking
 
-/// A websocket server on 127.0.0.1, so reconnect logic is tested without internet.
 final class LocalWebSocketServer: @unchecked Sendable {
     
-    /// Everything the server saw, shared with Network framework callbacks.
     private final class Log: @unchecked Sendable {
         let lock = NSLock()
         var connections: [NWConnection] = []
@@ -31,7 +29,6 @@ final class LocalWebSocketServer: @unchecked Sendable {
     private let log = Log()
     private let answersKeepAlive: Bool
     
-    /// - Parameter answersKeepAlive: When false, only the first ping on each connection gets a pong.
     init(answersKeepAlive: Bool = true) throws {
         self.answersKeepAlive = answersKeepAlive
         let log = self.log
@@ -67,7 +64,6 @@ final class LocalWebSocketServer: @unchecked Sendable {
         throw URLError(.cannotConnectToHost)
     }
     
-    /// Closes every client connection, like a server restart.
     func dropAll() {
         let all = log.locked { log -> [NWConnection] in
             defer { log.connections.removeAll() }
@@ -138,8 +134,8 @@ final class WebSocketConnectionTests: XCTestCase {
     
     func testQueryItemsReachTheHandshakeURL() async throws {
         struct Streams: WebSocketEndpoint {
-            var path: String { "api/v2/ws/public" }
-            var queryItems: [URLQueryItem]? { [URLQueryItem(name: "stream", value: "btcusdt.trades")] }
+            var path: String { "ws/public" }
+            var queryItems: [URLQueryItem]? { [URLQueryItem(name: "stream", value: "trades")] }
             var pingInterval: TimeInterval? { nil }
             var reconnectPolicy: WebSocketReconnectPolicy { WebSocketReconnectPolicy(maxAttempts: 0) }
         }
@@ -156,7 +152,7 @@ final class WebSocketConnectionTests: XCTestCase {
         await connection.connect()
         let captured = await eventually { capture.lock.withLock { capture.url } != nil }
         XCTAssertTrue(captured)
-        XCTAssertEqual(capture.lock.withLock { capture.url?.absoluteString }, "ws://127.0.0.1:1/api/v2/ws/public?stream=btcusdt.trades")
+        XCTAssertEqual(capture.lock.withLock { capture.url?.absoluteString }, "ws://127.0.0.1:1/ws/public?stream=trades")
         await connection.disconnect()
     }
 
@@ -175,7 +171,7 @@ final class WebSocketConnectionTests: XCTestCase {
         let server = try LocalWebSocketServer()
         let connection = makeConnection(try await server.url(), adapters: [TokenAdapter()])
         await connection.subscribe(.text("sub-a"))
-        await connection.subscribe(.text("sub-a")) // stored once
+        await connection.subscribe(.text("sub-a"))
         _ = await connection.connect()
         
         let connected = await eventually { server.received == ["sub-a"] }
@@ -216,7 +212,7 @@ final class WebSocketConnectionTests: XCTestCase {
         await connection.disconnect()
         let state = await connection.state
         XCTAssertEqual(state, .disconnected)
-        for try await _ in stream {} // finishes without throwing
+        for try await _ in stream {}
         
         _ = await connection.connect()
         let reconnected = await eventually { await connection.state == .connected }
@@ -226,7 +222,6 @@ final class WebSocketConnectionTests: XCTestCase {
     }
     
     func testGivesUpAfterMaxAttempts() async throws {
-        // Grab a free port, then close it so nothing listens there
         let server = try LocalWebSocketServer()
         let url = try await server.url()
         _ = consume server
@@ -239,7 +234,6 @@ final class WebSocketConnectionTests: XCTestCase {
             XCTAssertEqual(attempts, 2)
         }
         
-        // After giving up, connect() starts over
         let state = await connection.state
         guard case .failed = state else { return XCTFail("Got \(state)") }
         _ = await connection.connect()

@@ -7,7 +7,6 @@
 
 import Foundation
 
-/// A simple, thread-safe logger for the Networking package.
 public final class LogManager: Sendable {
     
     public enum Level: String {

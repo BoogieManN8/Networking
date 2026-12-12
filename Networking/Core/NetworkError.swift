@@ -32,8 +32,6 @@ public enum NetworkError: LocalizedError {
         }
     }
     
-    /// Decodes the body of a `.serverError`, e.g. `{"errors":["identity.session.missing_otp"]}`.
-    /// Returns `nil` for other cases or when the body does not match `T`.
     public func decodeBody<T: Decodable>(_ type: T.Type, decoder: JSONDecoder = JSONDecoder()) -> T? {
         guard case .serverError(_, let body) = self else { return nil }
         return try? decoder.decode(T.self, from: body)

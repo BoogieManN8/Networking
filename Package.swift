@@ -4,7 +4,6 @@
 //  Networking
 //
 //  Created by Tengiz Kiknadze on 21.04.26.
-//  Description: A clean, generic networking layer for Swift using URLSession and async/await.
 //
 
 import PackageDescription

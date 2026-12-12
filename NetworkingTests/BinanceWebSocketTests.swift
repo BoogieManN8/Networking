@@ -15,7 +15,6 @@ final class BinanceWebSocketTests: XCTestCase {
         try XCTSkipUnless(ProcessInfo.processInfo.environment["NETWORKING_LIVE_TESTS"] == "1", "Live network test, set NETWORKING_LIVE_TESTS=1")
     }
     
-    // MARK: - Binance Models
     
     struct BinanceKlineResponse: Codable {
         let eventType: String
@@ -64,7 +63,6 @@ final class BinanceWebSocketTests: XCTestCase {
             case quoteAssetVolume = "q"
         }
         
-        // Helper properties to match the user's expected float behavior
         var open: Double { Double(openPrice) ?? 0 }
         var close: Double { Double(closePrice) ?? 0 }
         var high: Double { Double(highPrice) ?? 0 }
@@ -73,7 +71,6 @@ final class BinanceWebSocketTests: XCTestCase {
         var timeInSeconds: Double { Double(startTime) / 1000.0 }
     }
     
-    // MARK: - Binance Endpoint
     
     struct BinanceKlineEndpoint: WebSocketEndpoint {
         let symbol: String
@@ -91,7 +88,6 @@ final class BinanceWebSocketTests: XCTestCase {
         }
     }
     
-    // MARK: - Tests
     
     func testBinanceSpotKlineStream() async throws {
         let baseURL = URL(string: "wss://stream.binance.com:9443/ws")!
@@ -102,7 +98,6 @@ final class BinanceWebSocketTests: XCTestCase {
         
         let expectation = expectation(description: "Receive at least one kline update")
         
-        // Connect and listen
         let stream = await connection.connect()
         
         let task = Task {
@@ -128,7 +123,7 @@ final class BinanceWebSocketTests: XCTestCase {
                     XCTAssertGreaterThan(k.open, 0)
                     
                     expectation.fulfill()
-                    break // We only need one for the test
+                    break
                 }
             } catch {
                 XCTFail("Stream failed with error: \(error)")
@@ -141,7 +136,6 @@ final class BinanceWebSocketTests: XCTestCase {
     }
     
     func testBinanceFuturesKlineStream() async throws {
-        // Binance Futures use a different base URL
         let baseURL = URL(string: "wss://fstream.binance.com/ws")!
         let manager = NetworkManager(baseURL: baseURL, logger: LogManager(subsystem: "BinanceFuturesTest"))
         

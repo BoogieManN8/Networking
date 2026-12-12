@@ -7,23 +7,12 @@
 
 import Foundation
 
-/// A thread-safe, actor-isolated WebSocket connection with automatic reconnection,
-/// keep-alive pings, and a typed `AsyncThrowingStream` of incoming messages.
 public actor WebSocketConnection {
-
-    // MARK: - Types
-
     private typealias Continuation = AsyncThrowingStream<WebSocketMessage, Error>.Continuation
 
-    // MARK: - Public State
-
-    /// Observable connection state. Observe via the ``stateStream``.
     public private(set) var state: WebSocketConnectionState = .disconnected
 
-    /// An `AsyncStream` that emits every time ``state`` changes.
     public let stateStream: AsyncStream<WebSocketConnectionState>
-
-    // MARK: - Private Properties
 
     private let url: URL
     private let endpoint: any WebSocketEndpoint
@@ -41,8 +30,6 @@ public actor WebSocketConnection {
     private var stateContinuation: AsyncStream<WebSocketConnectionState>.Continuation?
     private var subscriptions: [WebSocketMessage] = []
     private var reconnectAttempts: Int = 0
-
-    // MARK: - Init
 
     init(
         url: URL,
@@ -63,7 +50,6 @@ public actor WebSocketConnection {
         self.logger = logger
         self.adapters = adapters
 
-        // Build the state stream before `self` is fully initialized
         var stateCont: AsyncStream<WebSocketConnectionState>.Continuation?
         self.stateStream = AsyncStream { stateCont = $0 }
         self.stateContinuation = stateCont
@@ -77,15 +63,6 @@ public actor WebSocketConnection {
         stateContinuation?.finish()
     }
 
-    // MARK: - Public API
-
-    /// Opens the WebSocket connection and returns an `AsyncThrowingStream` of incoming messages.
-    ///
-    /// Calling `connect()` while connected or reconnecting does not open a second connection;
-    /// it returns a new stream and finishes the previous one.
-    ///
-    /// - Returns: An async stream that yields every message received from the server.
-    ///            The stream throws `WebSocketError.reconnectLimitReached` when reconnecting gives up.
     @discardableResult
     public func connect() -> AsyncThrowingStream<WebSocketMessage, Error> {
         let stream = makeStream()
@@ -96,8 +73,6 @@ public actor WebSocketConnection {
         return stream
     }
 
-    /// Closes the connection, stops reconnecting and finishes the message stream.
-    /// Safe to call repeatedly; call ``connect()`` to open it again.
     public func disconnect(
         code: URLSessionWebSocketTask.CloseCode = .normalClosure,
         reason: String? = nil
@@ -112,9 +87,6 @@ public actor WebSocketConnection {
         logger?.log("WebSocket disconnected from \(url)")
     }
 
-    /// Sends `message` now if connected, and again after every reconnect.
-    /// Stored once, even if subscribed again. Kept across ``disconnect()``.
-    /// A failed send is not thrown: the connection reconnects and sends it then.
     public func subscribe(_ message: WebSocketMessage) async {
         if !subscriptions.contains(message) {
             subscriptions.append(message)
@@ -127,12 +99,10 @@ public actor WebSocketConnection {
         }
     }
 
-    /// Stops re-sending `message` after reconnects. Sends nothing; send your own unsubscribe message.
     public func removeSubscription(_ message: WebSocketMessage) {
         subscriptions.removeAll { $0 == message }
     }
 
-    /// Sends a text frame.
     public func send(text: String) async throws {
         try requireConnected()
         do {
@@ -143,7 +113,6 @@ public actor WebSocketConnection {
         }
     }
 
-    /// Encodes `value` as JSON and sends it as a text frame.
     public func send<T: Encodable & Sendable>(_ value: T) async throws {
         let data: Data
         do {
@@ -160,7 +129,6 @@ public actor WebSocketConnection {
         try await send(text: text)
     }
 
-    /// Sends a binary frame.
     public func send(data: Data) async throws {
         try requireConnected()
         do {
@@ -171,7 +139,6 @@ public actor WebSocketConnection {
         }
     }
 
-    /// Sends a ping and awaits the pong. Useful for latency measurement.
     @discardableResult
     public func ping() async throws -> TimeInterval {
         try requireConnected()
@@ -183,16 +150,12 @@ public actor WebSocketConnection {
         return rtt
     }
 
-    // MARK: - Private: Connection Lifecycle
-
-    /// Connects, reads until the socket drops, then backs off and connects again.
     private func run() async {
         while !Task.isCancelled {
             do {
                 let socket = try await open()
                 try await receive(from: socket)
             } catch {
-                // Cancelled means disconnect() already cleaned up
                 guard !Task.isCancelled else { return }
                 logger?.log("WebSocket error: \(error.localizedDescription)")
                 closeSocket()
@@ -220,7 +183,6 @@ public actor WebSocketConnection {
         if reconnectAttempts == 0 {
             transition(to: .connecting)
         }
-        // Adapters run on every attempt so signatures get a fresh nonce
         let request = try await handshakeRequest()
         try Task.checkCancellation()
 
@@ -228,7 +190,6 @@ public actor WebSocketConnection {
         task = socket
         socket.resume()
 
-        // The first pong proves the handshake finished
         try await Self.sendPing(on: socket, timeout: request.timeoutInterval)
         try Task.checkCancellation()
 
@@ -236,7 +197,6 @@ public actor WebSocketConnection {
         transition(to: .connected)
         logger?.log("WebSocket connected to \(url)")
 
-        // Snapshot: a subscribe() landing mid-loop sends itself, since state is already connected
         for message in subscriptions {
             try await socket.send(message.raw)
         }
@@ -263,13 +223,10 @@ public actor WebSocketConnection {
         task = nil
     }
 
-    // MARK: - Private: Receiving
-
     private func receive(from socket: URLSessionWebSocketTask) async throws {
         while true {
             let message: WebSocketMessage
             let raw = try await socket.receive()
-            // A late frame from a socket that disconnect() closed must not reach the next stream
             try Task.checkCancellation()
             switch raw {
             case .string(let text):
@@ -285,9 +242,6 @@ public actor WebSocketConnection {
         }
     }
 
-    // MARK: - Private: Keep-Alive
-
-    /// Pings every `pingInterval`; a failed or late pong closes the socket, so `run()` reconnects.
     private func startKeepAlive(for socket: URLSessionWebSocketTask) {
         guard let interval = endpoint.pingInterval, interval > 0 else { return }
         pingTask?.cancel()
@@ -306,7 +260,6 @@ public actor WebSocketConnection {
         }
     }
 
-    /// Resumes on the pong or after `timeout`, whichever comes first.
     private static func sendPing(on socket: URLSessionWebSocketTask, timeout: TimeInterval) async throws {
         try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
             let once = ResumeOnce(continuation)
@@ -320,12 +273,10 @@ public actor WebSocketConnection {
         }
     }
 
-    // MARK: - Private: Helpers
-
     private func makeStream() -> AsyncThrowingStream<WebSocketMessage, Error> {
         var continuation: Continuation?
         let stream = AsyncThrowingStream<WebSocketMessage, Error> { continuation = $0 }
-        streamContinuation?.finish() // close any stale stream
+        streamContinuation?.finish()
         streamContinuation = continuation
         return stream
     }
@@ -342,7 +293,6 @@ public actor WebSocketConnection {
     }
 }
 
-/// `sendPing` does not promise to call its handler exactly once; this resumes the continuation only the first time.
 private final class ResumeOnce: @unchecked Sendable {
     private let lock = NSLock()
     private var continuation: CheckedContinuation<Void, Error>?

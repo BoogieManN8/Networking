@@ -24,7 +24,6 @@ public struct WebSocketReconnectPolicy: Sendable {
     
     public func delay(for attempt: Int) -> TimeInterval {
         let exponentialDelay = baseDelay * pow(2.0, Double(attempt))
-        // Random 50-100% so many clients do not reconnect in lockstep
         return min(exponentialDelay, maxDelay) * Double.random(in: 0.5...1.0)
     }
     
